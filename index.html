@@ -1,210 +1,626 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Adham - Video Editor Portfolio</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/3.4.0/remixicon.css" crossorigin="" />
-    <link rel="stylesheet" href="loma.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOP SECRET - Car Showcase & Auctions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <script>
+        // Apply theme preference from localStorage immediately to prevent FOUC
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
 </head>
-<body>
-    <!--==================== HEADER ====================-->
-    <header class="header" id="header">
-        <nav class="nav container">
-            <a href="#" class="nav__logo">
-                <span class="nav__logo-circle">A</span>
-                <span class="nav__logo-name">Adham.</span>
-            </a>
-            <div class="nav__menu" id="nav-menu">
-                <ul class="nav__list">
-                    <li class="nav__item">
-                        <a href="#home" class="nav__link active-link">Home</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#about" class="nav__link">About</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#projects" class="nav__link">Projects</a>
-                    </li>
-                    <li class="nav__item">
-                        <a href="#contact" class="nav__link">Contact</a>
-                    </li>
-                </ul>
-                <div class="nav__close" id="nav-close">
-                    <i class="ri-close-line"></i>
-                </div>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
+
+    <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center" aria-label="Main navigation">
+            <div class="flex items-center space-x-4 lg:hidden">
+                <button id="mobile-menu-button" class="flex items-center justify-center text-black dark:text-gray-300 hover:text-amber-500 focus:outline-none w-10 h-10 rounded-md" aria-label="Open mobile menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
             </div>
-            <div class="nav__buttons">
-                <i class="ri-moon-line change-theme" id="theme-button"></i>
-                <div class="nav__toggle" id="nav-toggle">
-                    <i class="ri-menu-line"></i>
-                </div>
+            <a href="#page-home" data-page-link="home" class="text-3xl font-bold text-gray-900 dark:text-white" aria-label="TOP SECRET Home">
+                <i class="fas fa-car-on text-amber-500 mr-2"></i> TOP<span class="text-amber-500">SECRET</span>
+            </a>
+            <div class="hidden lg:flex items-center space-x-10" id="desktop-nav">
+                <a href="#page-home" data-page-link="home" class="nav-link text-black dark:text-gray-900 hover:text-amber-500 transition-colors duration-300">Home</a>
+                <a href="#page-products" data-page-link="products" class="nav-link text-black dark:text-gray-900 hover:text-amber-500 transition-colors duration-300">Store</a>
+                <a href="#page-contact" data-page-link="contact" class="nav-link text-black dark:text-gray-900 hover:text-amber-500 transition-colors duration-300">Contact Us</a>
+                <a href="#page-profile" data-page-link="profile" class="nav-link text-black dark:text-gray-900 hover:text-amber-500 transition-colors duration-300"><i class="fas fa-user mr-2"></i>Profile</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#page-login" data-page-link="login" id="sign-in-btn" class="text-black dark:text-gray-300 hover:text-amber-500 transition-colors duration-300" aria-label="Sign in">
+                    <i class="fas fa-arrow-right-to-bracket text-xl"></i>
+                </a>
+                <button id="theme-toggle" class="text-black dark:text-gray-300 hover:text-amber-500 transition-colors duration-300" aria-label="Toggle dark mode">
+                    <i class="fas fa-moon text-xl block dark:hidden"></i>
+                    <i class="fas fa-sun text-xl hidden dark:inline"></i>
+                </button>
+                <button id="cart-icon-button" class="relative text-black dark:text-gray-300 hover:text-amber-500 transition-colors duration-300" aria-label="View cart">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-3 bg-amber-500 text-white text-xs font-semibold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
             </div>
         </nav>
     </header>
 
-    <main class="main">
-        <!--==================== HOME ====================-->
-        <section class="home section" id="home">
-            <div class="home__container container grid">
-                <div class="home__data">
-                    <h1 class="home__title">
-                        Hey, I'm <span class="text-[#00A3E0]">Adham</span>
-                    </h1>
-                    <h2 class="home__subtitle">Video Editor & Motion Designer</h2>
-                    <p class="home__description">
-                        Crafting sleek, modern, and captivating video experiences.
-                    </p>
-                    <a href="#contact" class="button">Contact Me</a>
-                </div>
-                <div class="home__img">
-                    <img src="lomaaaa.jpg" alt="Profile Image" />
-                    <div class="home__shadow"></div>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== ABOUT ====================-->
-        <section class="about section" id="about">
-            <div class="about__container container grid">
-                <div class="about__img">
-                    <img src="lomaaaa.jpg" alt="About Image" />
-                    <div class="about__shadow"></div>
-                </div>
-                <div class="about__data">
-                    <h2 class="section__title">About Me</h2>
-                    <p class="about__description">
-                        Hi, it's Adham, a senior video editor for short and long content, and motion designer. I elevate your videos with top-tier editing skills, including storytelling and viewer engagement, using Adobe After Effects and Premiere Pro. Just DM me!
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!--==================== PROJECTS ====================-->
-        <section class="projects section" id="projects">
-            <h2 class="section__title">Projects</h2>
-            <div class="projects__container container grid">
-                <article class="projects__card">
-                    <div class="projects__image">
-                        <video src="video1.mp4" autoplay muted loop playsinline class="projects__img"></video>
-                        <div class="projects__overlay">
-                            <h3 class="projects__title">Video Project One</h3>
-                        </div>
-                    </div>
-                    <div class="projects__content">
-                        <h3 class="projects__title">Video Project One</h3>
-                        <p class="projects__description">
-                            A showcase of my first video editing project with dynamic effects.
-                        </p>
-                    </div>
-                </article>
-                <article class="projects__card">
-                    <div class="projects__image">
-                        <video src="vidoe2.mp4" autoplay muted loop playsinline class="projects__img"></video>
-                        <div class="projects__overlay">
-                            <h3 class="projects__title">Video Project Two</h3>
-                        </div>
-                    </div>
-                    <div class="projects__content">
-                        <h3 class="projects__title">Video Project Two</h3>
-                        <p class="projects__description">
-                            Highlighting my second project with advanced motion design.
-                        </p>
-                    </div>
-                </article>
-                <article class="projects__card">
-                    <div class="projects__image">
-                        <video src="video3.mp4" autoplay muted loop playsinline class="projects__img"></video>
-                        <div class="projects__overlay">
-                            <h3 class="projects__title">Video Project Three</h3>
-                        </div>
-                    </div>
-                    <div class="projects__content">
-                        <h3 class="projects__title">Video Project Three</h3>
-                        <p class="projects__description">
-                            Featuring my third project with creative storytelling.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!--==================== CONTACT ====================-->
-        <section class="contact section" id="contact">
-            <h2 class="section__title">Contact Me</h2>
-            <div class="contact__container container grid">
-                <div class="contact__content">
-                    <h2 class="contact__title">Send Me A Message</h2>
-                    <form action="" class="contact__form" id="contact-form">
-                        <div class="contact__group">
-                            <input type="text" name="user_name" required placeholder="First Name" class="contact__input" />
-                        </div>
-                        <div class="contact__group">
-                            <input type="email" name="user_email" required placeholder="Email Address" class="contact__input" />
-                        </div>
-                        <div class="contact__group">
-                            <input type="text" name="user_subject" required placeholder="Subject" class="contact__input" />
-                        </div>
-                        <div class="contact__group">
-                            <textarea name="user_message" required placeholder="Message" class="contact__input"></textarea>
-                        </div>
-                        <p class="contact__message" id="contact-message"></p>
-                        <button type="submit" class="button contact__button">Send Message</button>
-                    </form>
-                </div>
-                <div class="contact__content">
-                  <h2 class="contact__title">My Socials</h2>
-                  <p class="contact__description">Reach out to me on my social networks:</p>
-                  <div class="contact__social">
-                      <a href="https://www.instagram.com/maskd_edits99?igsh=N2N1YTUzaGx6cnVq" target="_blank" class="contact__social-link">
-                          <i class="ri-instagram-line"></i>
-                          <span>Instagram</span>
-                      </a>
-                      <a href="https://www.youtube.com/@Adham_hassan-z1f" target="_blank" class="contact__social-link">
-                          <i class="ri-youtube-line"></i>
-                          <span>YouTube</span>
-                      </a>
-                      <a href="https://www.behance.net/adhamhassan19a" target="_blank" class="contact__social-link">
-                          <i class="ri-behance-line"></i>
-                          <span>Behance</span>
-                      </a>
-                      <a href="https://x.com/Adham_Hassan99" target="_blank" class="contact__social-link">
-                          <i class="ri-twitter-x-line"></i>
-                          <span>X</span>
-                      </a>
-                      <a href="mailto:lomaa2077@gmail.com" target="_blank" class="contact__social-link">
-                          <i class="ri-gmail-line"></i>
-                          <span>Gmail</span>
-                      </a>
-                  </div>
-              </div>
-              
-
-<!--==================== FOOTER ====================-->
-<footer class="footer">
-    <div class="footer__container container grid">
-        <ul class="footer__links">
-            <li><a href="#about" class="footer__link">About</a></li>
-            <li><a href="#projects" class="footer__link">Projects</a></li>
-            <li><a href="#contact" class="footer__link">Contact</a></li>
-        </ul>
-        <span class="footer__copy">
-            &#169; Web developed by Omar Nabil.
-            <a href="https://www.instagram.com/omar_nabil.8?igsh=b29lZHNvZW85bjAy" target="_blank" class="contact__social-link">
-                <i class="ri-instagram-line"></i>
-                <span>omar_nabil</span>
-            </a>
-        </span>
+    <div id="mobile-nav" class="fixed top-0 left-0 h-full w-64 bg-white dark:bg-gray-800 shadow-2xl z-[999] flex flex-col p-6">
+        <button id="mobile-nav-close" class="self-end text-3xl mb-8" aria-label="Close mobile menu">×</button>
+        <a href="#page-home" data-page-link="home" class="mobile-nav-link text-2xl font-bold mb-6 hover:text-amber-500 dark:text-white">Home</a>
+        <a href="#page-products" data-page-link="products" class="mobile-nav-link text-2xl font-bold mb-6 hover:text-amber-500 dark:text-white">Store</a>
+        <a href="#page-contact" data-page-link="contact" class="mobile-nav-link text-2xl font-bold mb-6 hover:text-amber-500 dark:text-white">Contact Us</a>
+        <a href="#page-profile" data-page-link="profile" class="mobile-nav-link text-2xl font-bold mb-6 hover:text-amber-500 dark:text-white"><i class="fas fa-user mr-2"></i>Profile</a>
+        <a href="#page-login" data-page-link="login" id="mobile-sign-in-btn" class="mobile-nav-link text-2xl font-bold mb-6 hover:text-amber-500 dark:text-white">Sign In</a>
     </div>
-</footer>
 
+    <main id="app-main">
+        </main>
+
+    <footer class="bg-gray-800 dark:bg-black text-gray-300">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <a href="#page-home" data-page-link="home" class="text-2xl font-bold text-white mb-4 inline-block">
+                TOP<span class="text-amber-500">SECRET</span>
+            </a>
+            <p class="max-w-md mx-auto mb-6">The ultimate destination for luxury cars, custom builds, and exclusive auctions.</p>
+            <div class="flex justify-center space-x-6 mb-8">
+                <a href="#" class="hover:text-amber-500 text-2xl" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-amber-500 text-2xl" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-amber-500 text-2xl" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="hover:text-amber-500 text-2xl" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            </div>
+            <p class="text-gray-500 text-sm">© 2025 TOP SECRET. All Rights Reserved.</p>
+        </div>
     </footer>
 
-    <a href="#" class="scrollup" id="scroll-up">
-        <i class="ri-arrow-up-line"></i>
-    </a>
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-60 z-[998] hidden" aria-hidden="true"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-gray-800 shadow-2xl z-[999] flex flex-col" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="flex justify-between items-center p-5 border-b border-gray-200 dark:border-gray-700">
+            <h2 id="cart-title" class="text-2xl font-bold">Your Cart</h2>
+            <button id="close-cart-btn" class="text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white text-3xl" aria-label="Close cart">×</button>
+        </div>
+        <div id="cart-items" class="flex-grow p-5 overflow-y-auto"></div>
+        <div class="p-5 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+            <div class="flex justify-between items-center font-bold text-xl mb-4">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00</span>
+            </div>
+            <button id="checkout-btn" class="w-full btn-primary font-bold py-4 rounded-xl text-lg">Proceed to Checkout</button>
+        </div>
+    </div>
 
-    <script src=""></script>
-    <script src="loma.js"></script>
+    <div id="image-viewer-modal" class="fixed inset-0 z-[1000] flex items-center justify-center hidden" role="dialog" aria-modal="true">
+        <div id="image-viewer-overlay" class="absolute inset-0 bg-black bg-opacity-85"></div>
+        <div class="relative w-full h-full flex items-center justify-center p-4">
+            <button id="image-viewer-close" class="absolute top-4 right-4 text-white hover:text-amber-500 text-4xl z-20">&times;</button>
+            <button id="image-viewer-prev" class="absolute left-4 text-white hover:text-amber-500 text-4xl z-20"><i class="fas fa-chevron-left"></i></button>
+            <button id="image-viewer-next" class="absolute right-4 text-white hover:text-amber-500 text-4xl z-20"><i class="fas fa-chevron-right"></i></button>
+            <div class="relative w-full max-w-5xl h-full max-h-[85vh]">
+                <img id="image-viewer-main-image" src="" alt="Full-size view" class="w-full h-full object-contain">
+            </div>
+        </div>
+    </div>
+    
+    <div id="donation-modal" class="fixed inset-0 z-[1001] flex items-center justify-center hidden" role="dialog" aria-modal="true" aria-labelledby="donation-modal-title">
+        <div class="absolute inset-0 bg-black bg-opacity-75 donation-modal-overlay"></div>
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-2xl w-full max-w-lg m-4 relative p-6">
+            <button class="donation-modal-close absolute top-4 right-4 text-gray-500 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white text-3xl z-10" aria-label="Close donation modal">×</button>
+            <h2 id="donation-modal-title" class="text-2xl font-bold mb-4 text-center">Send a Gift</h2>
+            <p class="text-center text-gray-600 dark:text-gray-300 mb-6">Show your appreciation for this car! Your current balance: <span id="donation-wallet-balance" class="font-bold text-amber-500"></span></p>
+            <div id="donation-gifts-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center"></div>
+        </div>
+    </div>
+
+    <div id="confirmation-modal" class="fixed inset-0 flex items-center justify-center hidden z-[1002]" role="dialog" aria-modal="true" aria-labelledby="confirmation-modal-title">
+        <div class="absolute inset-0 bg-black bg-opacity-60" aria-hidden="true"></div>
+        <div id="confirmation-modal-content" class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-xl max-w-sm w-full mx-4 text-center relative">
+            <h3 id="confirmation-modal-title" class="text-2xl font-bold mb-4 text-gray-900 dark:text-white">Confirm Action</h3>
+            <p id="confirmation-modal-message" class="text-gray-700 dark:text-gray-300 mb-6">Are you sure?</p>
+            <div class="flex justify-center space-x-4">
+                <button id="confirm-cancel-btn" class="btn-secondary py-2 px-6 rounded-lg font-semibold">Cancel</button>
+                <button id="confirm-ok-btn" class="btn-primary py-2 px-6 rounded-lg font-semibold">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORIGINAL HOME PAGE TEMPLATE -->
+    <template id="template-home">
+        <div data-page="home">
+            <section class="hero-bg text-white min-h-[calc(100vh-68px)] flex flex-col items-center justify-center">
+                <div class="text-center py-20">
+                    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight mb-4">Unleash Performance</h1>
+                    <p class="text-lg md:text-xl mb-8 max-w-xl text-gray-200">Discover the ultimate upgrade in performance and style.</p>
+                    <button data-page-link="products" class="btn-primary font-bold py-4 px-10 rounded-lg text-xl">
+                        Browse Store <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <!-- STORE (PRODUCTS) PAGE TEMPLATE -->
+    <template id="template-products">
+        <div data-page="products">
+            <section class="py-12 bg-white dark:bg-gray-900">
+                <div class="container mx-auto px-6 max-w-screen-xl">
+                    <div id="rate-my-car-banner" class="relative rounded-xl shadow-2xl overflow-hidden mb-16 cursor-pointer" data-page-link="rate-my-car">
+                        <img src="https://img.freepik.com/premium-photo/race-cars-lined-up-starting-grid_715003-3971.jpg" alt="Rate My Car" class="w-full h-80 object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 flex flex-col items-center justify-center text-white p-4">
+                            <h2 class="text-5xl font-extrabold">RATE MY CAR</h2>
+                            <p class="text-xl mt-2">Explore the finest custom builds & vote for your favorite.</p>
+                        </div>
+                    </div>
+                    <h2 class="text-4xl font-bold text-center mb-12">Store Categories</h2>
+                    <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <!-- NEW RATE MY CAR PAGE TEMPLATE -->
+    <template id="template-rate-my-car">
+         <div data-page="rate-my-car">
+            <section class="py-12 bg-white dark:bg-gray-900">
+                <div class="container mx-auto px-6 max-w-screen-2xl">
+                     <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-12 space-y-4 md:space-y-0">
+                        <button data-page-link="products" class="btn-secondary font-bold py-2 px-4 rounded-lg text-sm md:mr-4">
+                            <i class="fas fa-arrow-left mr-2"></i> Back to Store
+                        </button>
+                        <h2 class="text-4xl font-bold text-center flex-grow">Rate My Car</h2>
+                        <div class="md:w-auto"></div>
+                    </div>
+                    <div class="flex justify-center mb-12 border-b border-gray-300 dark:border-gray-600">
+                        <button data-tab="showcase" class="tab-button active text-2xl font-bold py-4 px-8">Showcase</button>
+                        <button data-tab="auctions" class="tab-button text-2xl font-bold py-4 px-8">Auctions</button>
+                    </div>
+                    <div id="rate-my-car-content"></div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <template id="template-category-products">
+        <div data-page="category-products">
+            <section class="py-12 bg-white dark:bg-gray-900">
+                <div class="container mx-auto px-6 max-w-screen-xl">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-8 space-y-4 md:space-y-0">
+                        <button data-page-link="products" class="btn-secondary font-bold py-2 px-4 rounded-lg text-sm md:mr-4">
+                            <i class="fas fa-arrow-left mr-2"></i> Back to Categories
+                        </button>
+                        <h2 id="product-list-title" class="text-4xl font-bold text-center flex-grow"></h2>
+                        <div class="md:w-auto"></div>
+                    </div>
+                    <div class="bg-gray-100 dark:bg-gray-800 p-6 rounded-xl shadow-md mb-8">
+                        <h3 class="text-xl font-bold mb-4">Filter Products</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div>
+                                <label for="filter-search" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Search by Name</label>
+                                <input type="text" id="filter-search" placeholder="e.g., Porsche" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-amber-500 focus:border-amber-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200">
+                            </div>
+                            <div id="filter-car-type-container">
+                                <label for="filter-car-type" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Car Type</label>
+                                <select id="filter-car-type" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-amber-500 focus:border-amber-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200">
+                                    <option value="">All</option>
+                                    <option value="hybrid">Hybrid</option>
+                                    <option value="electric">Electric</option>
+                                    <option value="gasoline">Gasoline</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="filter-min-price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Min Price ($)</label>
+                                <input type="number" id="filter-min-price" placeholder="Min" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-amber-500 focus:border-amber-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200">
+                            </div>
+                            <div>
+                                <label for="filter-max-price" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Max Price ($)</label>
+                                <input type="number" id="filter-max-price" placeholder="Max" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md shadow-sm focus:ring-amber-500 focus:border-amber-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200">
+                            </div>
+                        </div>
+                        <div class="flex justify-end space-x-4 mt-6">
+                            <button id="apply-filters-btn" class="btn-primary font-bold py-2 px-6 rounded-lg">Apply Filters</button>
+                            <button id="clear-filters-btn" class="btn-secondary font-bold py-2 px-6 rounded-lg">Clear Filters</button>
+                        </div>
+                    </div>
+                    <div id="product-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"></div>
+                </div>
+            </section>
+        </div>
+    </template>
+    
+    <template id="template-auction-details">
+        <div data-page="auction-details">
+            <section class="py-12 bg-gray-50 dark:bg-gray-800">
+                <div class="container mx-auto px-6 max-w-screen-lg">
+                    <button data-page-link="rate-my-car" class="btn-secondary font-bold py-2 px-4 rounded-lg text-sm mb-8">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Showcase
+                    </button>
+                    <div class="bg-white dark:bg-gray-900 rounded-xl shadow-2xl overflow-hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2">
+                            <div class="p-4">
+                                <img id="auction-car-image" src="" alt="Auction Car" class="w-full h-full object-cover rounded-lg cursor-pointer image-modal-trigger">
+                            </div>
+                            <div class="p-8 flex flex-col">
+                                <h2 id="auction-car-name" class="text-3xl font-bold mb-2"></h2>
+                                <p id="auction-car-owner" class="text-gray-600 dark:text-gray-300 mb-4"></p>
+                                <div class="bg-amber-100 dark:bg-amber-900/50 border-l-4 border-amber-500 text-amber-700 dark:text-amber-300 p-4 rounded-r-lg mb-6">
+                                    <div class="text-sm font-bold">AUCTION ENDS IN</div>
+                                    <div id="auction-timer" class="text-3xl font-bold">00:00:00:00</div>
+                                </div>
+                                <div class="mb-6">
+                                    <div class="text-gray-600 dark:text-gray-400">CURRENT BID</div>
+                                    <div id="auction-current-bid" class="text-5xl font-bold text-gray-900 dark:text-white"></div>
+                                </div>
+                                <div class="flex space-x-4 mb-6">
+                                    <input type="number" id="auction-bid-input" placeholder="Your Bid Amount" class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:ring-amber-500 focus:border-amber-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-200">
+                                    <button id="auction-place-bid-btn" class="btn-primary font-bold py-3 px-6 rounded-lg text-lg">Place Bid</button>
+                                </div>
+                                <div class="flex-grow">
+                                    <h3 class="font-bold mb-2">Bid History</h3>
+                                    <div id="auction-bid-history" class="space-y-2 max-h-48 overflow-y-auto p-2 bg-gray-100 dark:bg-gray-800 rounded-md"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <template id="template-contact">
+        <div data-page="contact">
+            <section class="py-20 bg-gray-50 dark:bg-gray-800">
+                <div class="container mx-auto px-6 max-w-screen-md">
+                    <h2 class="text-4xl font-bold text-center mb-12">Contact Us</h2>
+                    <form id="contact-form" class="bg-white dark:bg-gray-700 p-8 rounded-xl shadow-lg">
+                        <div class="mb-6"><label for="name" class="block font-semibold mb-2">Full Name</label><input type="text" id="name" name="name" class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" required></div>
+                        <div class="mb-6"><label for="email" class="block font-semibold mb-2">Email Address</label><input type="email" id="email" name="email" class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" required></div>
+                        <div class="mb-6"><label for="message" class="block font-semibold mb-2">Your Message</label><textarea id="message" name="message" rows="5" class="w-full px-4 py-3 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500" required></textarea></div>
+                        <button type="submit" class="w-full btn-primary font-bold py-4 rounded-lg text-lg">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <template id="template-profile">
+        <div data-page="profile">
+            <section class="py-12 bg-gray-50 dark:bg-gray-800">
+                <div class="container mx-auto px-6 max-w-screen-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-12">
+                        <h2 class="text-4xl font-bold text-gray-900 dark:text-white flex items-center mb-6 md:mb-0">
+                            <i class="fas fa-user text-2xl mr-3 text-amber-500"></i> Your Profile
+                        </h2>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button id="add-showcase-car-btn" class="btn-primary font-bold py-3 px-6 rounded-lg text-lg">Add Car to Showcase</button>
+                            <button id="add-product-btn" class="btn-secondary font-bold py-3 px-6 rounded-lg text-lg">Add Product to Store</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                        <div class="lg:col-span-1 bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
+                            <h3 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white">Account Overview</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-center text-black dark:text-gray-300"><i class="fas fa-user mr-2 w-4 text-center"></i> Username: Guest</li>
+                                <li class="flex items-center text-black dark:text-gray-300"><i class="fas fa-envelope mr-2 w-4 text-center"></i> Email: guest@example.com</li>
+                                <li class="flex items-center text-black dark:text-gray-300"><i class="fas fa-shopping-cart mr-2 w-4 text-center"></i> Total Orders: 0</li>
+                                <li class="flex items-center text-black dark:text-gray-300 font-bold"><i class="fas fa-wallet mr-2 w-4 text-center text-amber-500"></i> Wallet: <span id="profile-wallet-balance" class="ml-2 text-amber-500">$0.00</span></li>
+                            </ul>
+                            <h3 class="text-xl font-semibold mb-4 mt-6 text-gray-900 dark:text-white">Saved Items</h3>
+                            <ul class="space-y-2">
+                                <li><a href="#page-likes" data-page-link="likes" class="text-amber-500 hover:underline"><i class="fas fa-heart mr-2"></i> Liked Posts</a></li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-3">
+                            <h3 class="text-xl font-semibold mb-4 text-gray-900 dark:text-white">My Products in Store</h3>
+                            <div id="user-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                            <h3 class="text-xl font-semibold mb-4 mt-8 text-gray-900 dark:text-white">My Cars in Showcase</h3>
+                            <div id="user-showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>
+    
+    <template id="template-add-showcase-car">
+        <div data-page="add-showcase-car">
+            <section class="py-12 bg-gray-50 dark:bg-gray-800">
+                <div class="container mx-auto px-6 max-w-screen-md">
+                    <h2 class="text-4xl font-bold text-center mb-12">Add Your Car to the Showcase</h2>
+                     <form id="add-showcase-car-form" class="bg-white dark:bg-gray-700 p-8 rounded-xl shadow-lg space-y-6">
+                        <div>
+                            <label for="showcase-car-name" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Car Name / Title</label>
+                            <input type="text" id="showcase-car-name" name="name" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" placeholder="e.g., My Custom Widebody M4" required>
+                        </div>
+                         <div>
+                            <label for="showcase-car-images" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Car Image URLs</label>
+                            <textarea id="showcase-car-images" name="images" rows="3" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" placeholder="Enter one image URL per line" required></textarea>
+                        </div>
+                        <div>
+                            <label for="showcase-car-desc" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Description & Mods</label>
+                            <textarea id="showcase-car-desc" name="description" rows="5" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" placeholder="Tell us about your car, list the modifications..." required></textarea>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="showcase-for-auction" name="for_auction" class="h-5 w-5 text-amber-600 focus:ring-amber-500 border-gray-300 rounded">
+                            <label for="showcase-for-auction" class="ml-3 block text-sm font-medium text-gray-700 dark:text-gray-300">List this car for auction</label>
+                        </div>
+                        <div id="auction-fields" class="hidden space-y-4">
+                             <div>
+                                <label for="auction-start-bid" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Starting Bid ($)</label>
+                                <input type="number" id="auction-start-bid" name="start_bid" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="auction-duration" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Auction Duration (Days)</label>
+                                <select id="auction-duration" name="duration" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                                    <option value="1">1 Day</option>
+                                    <option value="3">3 Days</option>
+                                    <option value="7">7 Days</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full btn-primary font-bold py-4 rounded-lg text-lg">Submit Car</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <template id="template-likes">
+        <div data-page="likes">
+            <section class="py-12 bg-gray-50 dark:bg-gray-800">
+                <div class="container mx-auto px-6 max-w-screen-xl">
+                    <div class="flex justify-between items-center mb-12">
+                        <button data-page-link="profile" class="btn-secondary font-bold py-2 px-4 rounded-lg text-sm">
+                            <i class="fas fa-arrow-left mr-2"></i> Back to Profile
+                        </button>
+                        <h2 class="text-4xl font-bold text-center flex-grow">Your Liked Posts</h2>
+                        <div></div> </div>
+                    <div id="liked-items-grid"></div>
+                    <p id="no-liked-items-message" class="text-gray-500 dark:text-gray-400 text-center col-span-full mt-8 hidden">You haven't liked any posts yet.</p>
+                </div>
+            </section>
+        </div>
+    </template>
+    
+    <template id="template-user-profile">
+        <div data-page="user-profile">
+            <section class="py-12 bg-gray-50 dark:bg-gray-800">
+                <div class="container mx-auto px-6 max-w-screen-xl">
+                    <div class="flex justify-between items-center mb-12">
+                        <button id="user-profile-back-btn" class="btn-secondary font-bold py-2 px-4 rounded-lg text-sm">
+                            <i class="fas fa-arrow-left mr-2"></i> Back
+                        </button>
+                        <h2 id="user-profile-header-name" class="text-4xl font-bold text-center flex-grow"></h2>
+                        <div></div>
+                    </div>
+                    <div class="bg-white dark:bg-gray-800 p-8 rounded-xl shadow-lg mb-8 flex flex-col md:flex-row items-center">
+                        <img id="user-profile-avatar" src="" alt="User Avatar" class="w-24 h-24 rounded-full object-cover mb-4 md:mb-0 md:mr-6">
+                        <div class="text-center md:text-left flex-grow">
+                            <h3 class="text-2xl font-bold mb-2 text-gray-900 dark:text-white" id="user-profile-bio-name"></h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-2" id="user-profile-bio"></p>
+                        </div>
+                    </div>
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Cars on Showcase</h3>
+                        <div id="user-profile-showcase-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                        <p id="no-user-cars-message" class="text-gray-500 dark:text-gray-400 text-center col-span-full mt-8 hidden">This user hasn't showcased any cars yet.</p>
+                    </div>
+                    <div class="mt-12">
+                        <h3 class="text-2xl font-bold mb-6 text-gray-900 dark:text-white">Products in Store</h3>
+                        <div id="user-profile-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                        <p id="no-user-products-message" class="text-gray-500 dark:text-gray-400 text-center col-span-full mt-8 hidden">This user has no products for sale.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <template id="template-add-product">
+        <div data-page="add-product">
+            <section class="py-12 bg-gray-50 dark:bg-gray-800">
+                <div class="container mx-auto px-6 max-w-screen-md">
+                    <h2 class="text-4xl font-bold text-center mb-12">Add New Product to Store</h2>
+                    <form id="add-product-form" class="bg-white dark:bg-gray-700 p-8 rounded-xl shadow-lg space-y-6">
+                        <div>
+                            <label for="product-name" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Product Name</label>
+                            <input type="text" id="product-name" name="name" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" required>
+                        </div>
+                        <div>
+                            <label for="product-price" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Price ($)</label>
+                            <input type="number" id="product-price" name="price" step="0.01" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" required>
+                        </div>
+                        <div>
+                            <label for="product-images" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Product Image URLs</label>
+                            <textarea id="product-images" name="images" rows="3" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" placeholder="Enter one image URL per line" required></textarea>
+                        </div>
+                        <div>
+                            <label for="product-category" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Category</label>
+                            <select id="product-category" name="category" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" required>
+                                <option value="accessories">Accessories</option>
+                                <option value="cars">Cars For Sale</option>
+                                <option value="tuned">Tuned</option>
+                            </select>
+                        </div>
+                        <div id="car-details" class="hidden space-y-4">
+                             <div>
+                                <label for="car-model" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Car Model</label>
+                                <input type="text" id="car-model" name="car_model" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="car-year" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Manufacture Year</label>
+                                <input type="number" id="car-year" name="car_year" min="1900" max="2099" step="1" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="car-condition" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Condition</label>
+                                <select id="car-condition" name="car_condition" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                                    <option value="new">New</option>
+                                    <option value="used">Used</option>
+                                </select>
+                            </div>
+                             <div>
+                                <label for="car-type" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Car Type</label>
+                                <select id="car-type" name="car_type" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                                    <option value="hybrid">Hybrid</option>
+                                    <option value="electric">Electric</option>
+                                    <option value="gasoline">Gasoline</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="car-mileage" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Mileage (km)</label>
+                                <input type="number" id="car-mileage" name="car_mileage" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300">
+                            </div>
+                            <div>
+                                <label for="seller-contact-number" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Your Contact Number</label>
+                                <input type="text" id="seller-contact-number" name="seller_contact_number" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" placeholder="e.g., +201001234567" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="product-location" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Location</label>
+                            <input type="text" id="product-location" name="location" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" required>
+                        </div>
+                        <div>
+                            <label for="product-description" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Description</label>
+                            <textarea id="product-description" name="description" rows="5" class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full btn-primary font-bold py-4 rounded-lg text-lg">Add Product</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </template>
+    
+
+    <template id="template-login">
+        <div data-page="login">
+            <section class="py-20 bg-gray-100 dark:bg-gray-900 flex items-center justify-center min-h-[calc(100vh-68px)]">
+                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg max-w-md w-full border border-gray-200 dark:border-gray-700">
+                    <div class="flex justify-center mb-6">
+                        <button id="show-login" class="px-6 py-2 rounded-l-lg font-bold text-lg focus:outline-none transition-colors duration-300 border-b-2 border-transparent">Login</button>
+                        <button id="show-signup" class="px-6 py-2 rounded-r-lg font-bold text-lg focus:outline-none transition-colors duration-300 border-b-2 border-transparent">Sign Up</button>
+                    </div>
+
+                    <div class="form-container-relative">
+                        <form id="login-form-inner" class="form-section">
+                            <h2 class="text-3xl font-bold text-center mb-6 text-amber-500">Login to your Account</h2>
+                            <div class="mb-4">
+                                <label for="login-email" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Email:</label>
+                                <input type="email" id="login-email" name="email"
+                                    class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300"
+                                    placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="login-password" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Password:</label>
+                                <input type="password" id="login-password" name="password"
+                                    class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300"
+                                    placeholder="Enter your password" required>
+                            </div>
+                            <div class="flex items-center justify-between mb-6">
+                                <label class="flex items-center text-gray-700 dark:text-gray-300 text-sm">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-amber-500 rounded-md">
+                                    <span class="ml-2">Remember me</span>
+                                </label>
+                                <a href="#" class="inline-block align-baseline font-bold text-sm text-amber-500 hover:text-amber-700 transition duration-300">
+                                    Forgot password?
+                                </a>
+                            </div>
+                            <button type="submit"
+                                    class="btn-primary font-bold py-3 px-4 rounded-lg w-full focus:outline-none focus:shadow-outline transition duration-300 transform hover:scale-105">
+                                Login
+                            </button>
+                            <p class="text-center text-black dark:text-gray-300 text-sm mt-6">
+                                Don't have an account? <a href="#" id="switch-to-signup" class="text-amber-500 hover:text-amber-700 font-bold transition duration-300">Sign up now</a>
+                            </p>
+                        </form>
+
+                        <form id="signup-form-inner" class="form-section hidden">
+                            <h2 class="text-3xl font-bold text-center mb-6 text-amber-500">Create New Account</h2>
+                            <div class="mb-4">
+                                <label for="signup-username" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Username:</label>
+                                <input type="text" id="signup-username" name="username"
+                                    class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300"
+                                    placeholder="Choose a username" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="signup-email" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Email:</label>
+                                <input type="email" id="signup-email" name="email"
+                                    class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300"
+                                    placeholder="Enter your email" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="signup-password" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Password:</label>
+                                <input type="password" id="signup-password" name="password"
+                                    class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300"
+                                    placeholder="Create a password" required>
+                            </div>
+                            <div class="mb-6">
+                                <label for="signup-confirm-password" class="block text-gray-700 dark:text-gray-300 text-sm font-bold mb-2">Confirm Password:</label>
+                                <input type="password" id="signup-confirm-password" name="confirm-password"
+                                    class="shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-900 dark:text-gray-200 mb-3 leading-tight focus:outline-none focus:ring-2 focus:ring-amber-500 transition duration-300"
+                                    placeholder="Confirm your password" required>
+                            </div>
+                            <button type="submit"
+                                    class="btn-primary font-bold py-3 px-4 rounded-lg w-full focus:outline-none focus:shadow-outline transition duration-300 transform hover:scale-105">
+                                Sign Up
+                            </button>
+                            <p class="text-center text-black dark:text-gray-300 text-sm mt-6">
+                                Already have an account? <a href="#" id="switch-to-login-inner" class="text-amber-500 hover:text-amber-700 font-bold transition duration-300">Login now</a>
+                            </p>
+                        </form>
+                    </div>
+                    <div id="message-box-login-signup" class="mt-4 p-3 text-center text-sm rounded-md hidden" role="alert" aria-live="polite"></div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <template id="template-chat">
+        <div data-page="chat">
+            <section class="py-10 bg-gray-100 dark:bg-gray-900 min-h-[calc(100vh-68px)] flex items-center justify-center">
+                <div class="chat-container dark:bg-gray-700 dark:border-gray-600">
+                    <div class="chat-main-content">
+                        <div class="chat-header dark:bg-gray-800">
+                            <button id="chat-return-btn" class="text-white hover:text-gray-200" aria-label="Return to product details">
+                                <i class="fas fa-arrow-left mr-2"></i>
+                            </button>
+                            <span id="chat-header-title">Chat</span>
+                            <div></div>
+                        </div>
+                        <div id="chat-messages" class="chat-messages dark:bg-gray-800">
+                            <div class="message-bubble received dark:bg-gray-600 dark:text-white">Hi! How can I help you with this product?</div>
+                        </div>
+                        <div class="chat-input-area dark:bg-gray-700">
+                            <div class="flex w-full mb-2">
+                                <input type="text" id="chat-message-input" placeholder="Type your message..." class="dark:bg-gray-600 dark:text-white dark:border-gray-500">
+                                <button id="send-chat-message-btn">Send</button>
+                            </div>
+                            <div class="flex w-full">
+                                <input type="number" id="offer-price-input" placeholder="Offer a price..." class="offer-price-input dark:bg-gray-600 dark:text-white dark:border-gray-500">
+                                <button id="offer-price-button" class="offer-price-button">Offer</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="seller-profile-sidebar dark:bg-gray-700 dark:border-gray-600">
+                        <img id="seller-chat-avatar" src="https://placehold.co/80x80/A0AEC0/FFFFFF?text=Seller" alt="Seller Avatar" class="seller-avatar">
+                        <h4 id="seller-chat-name" class="seller-name">Seller Name</h4>
+                        <div id="seller-chat-rating" class="seller-rating">
+                        </div>
+                        <p id="seller-chat-reviews-count" class="seller-reviews-count">0 Reviews</p>
+                        <button id="view-seller-full-profile-btn" data-page-link="user-profile" data-user-id="" class="btn-primary font-bold py-2 px-4 rounded-lg text-sm w-full">
+                            View Full Profile
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </template>
+
+    <div id="global-message-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 p-4 rounded-lg shadow-xl text-white z-[1001] opacity-0 transition-opacity duration-300 hidden" role="alert" aria-live="polite"></div>
+
+    <script src="index.js"></script>
 </body>
 </html>
